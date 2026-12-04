@@ -2,138 +2,92 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-    <title>Projeto de lanches</title>
-    <link
-      rel="stylesheet"
-      href="./css/global.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./css/styles.css"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Conheça o cardápio de esfihas da Habbi's e encontre seu sabor favorito." />
+    <title>Habbi's | Cardápio de esfihas</title>
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
   </head>
-
   <body>
     <header class="cab">
-      <!--MENU PRINCIPAL-->
-      <a href="#"><h2>habbi's</h2></a>
-      <article>
+      <a class="marca" href="./index.html" aria-label="Habbi's — página inicial">habbi's</a>
+      <div class="cab-conteudo">
         <div class="navegacao">
-          <input
-            type="search"
-            name="search"
-            id="search"
-          />
-          <label for="search"
-            ><img
-              class="lup"
-              src="./img/icons/lupa.png"
-              alt="lupa_pesquisa"
-              width="5%"
-            />
-          </label>
+          <label class="sr-only" for="search">Pesquisar no cardápio</label>
+          <input type="search" name="search" id="search" placeholder="Buscar no cardápio..." aria-describedby="resultado-pesquisa" />
+          <img class="lup" src="./img/icons/lupa.png" alt="" />
         </div>
-        <div>
-          <a href="./account.html"
-            ><img
-              class="user"
-              src="./img/icons/user.png"
-              alt=""
-          /></a>
-        </div>
-        <div>
-          <a href="./carrinho.html"
-            ><img
-              class="buys"
-              src="./img/icons/compra.png"
-              alt=""
-          /></a>
-        </div>
-      </article>
+        <nav class="cab-acoes" aria-label="Navegação principal">
+          <button class="botao-tema" type="button" id="alternar-tema" aria-pressed="false">Tema escuro</button>
+          <a class="icone-link" href="./account.html" aria-label="Fale conosco"><img class="user" src="./img/icons/user.png" alt="" /></a>
+          <a class="icone-link" href="./carrinho.html" aria-label="Ver carrinho"><img class="buys" src="./img/icons/compra.png" alt="" /></a>
+        </nav>
+      </div>
     </header>
 
     <main class="container">
-      <section class="menu">
-        <h2 class="titulo-menu">
-          Experimente <strong>nossas delíciosas Esfihas</strong>
-        </h2>
-        <article class="cardbox">
-          <p>Esfihas de carne</p>
-          <h3 class="preco">R$24,99</h3>
-          <figure>
-            <img
-              src="./img/menu/carne.png"
-              alt="esfirra-carne"
-            />
-          </figure>
-        </article>
-        <article class="cardbox">
-          <p>Esfihas de carne ou queijo</p>
-          <h3 class="preco">R$24,99</h3>
-          <figure>
-            <img
-              src="./img/menu/mista2.png"
-              alt="esfirra-carne"
-            />
-          </figure>
-        </article>
-        <article class="cardbox">
-          <p>Esfiha de frango com catupiri</p>
-          <h3 class="preco">R$24,99</h3>
-          <figure>
-            <img
-              src="./img/menu/frago.png"
-              alt="esfirra-carne"
-            />
-          </figure>
-        </article>
-        <article class="cardbox">
-          <p>Esfihas de carne</p>
-          <h3 class="preco">R$24,99</h3>
-          <figure>
-            <img
-              src="./img/menu/carne2.png"
-              alt="esfirra-carne"
-            />
-          </figure>
-        </article>
-        <article class="cardbox">
-          <p>Esfihas de carne ou queijo</p>
-          <h3 class="preco">R$24,99</h3>
-          <figure>
-            <img
-              src="./img/menu/mista.png"
-              alt="esfirra-carne"
-            />
-          </figure>
-        </article>
+      <section class="destaque-cardapio" aria-labelledby="titulo-destaque">
+        <div class="destaque-texto">
+          <span class="selo">Feito para matar a fome</span>
+          <h1 class="titulo-menu" id="titulo-destaque">Experimente nossas <strong>deliciosas esfihas</strong></h1>
+          <p>Escolha seu sabor favorito e aproveite cada mordida. Encontre sua próxima esfiha no nosso cardápio.</p>
+        </div>
+        <div class="destaque-ilustracao" aria-hidden="true">H</div>
+      </section>
+
+      <section aria-labelledby="titulo-cardapio">
+        <div class="cabecalho-secao">
+          <div>
+            <h2 id="titulo-cardapio">Nosso cardápio</h2>
+            <p>Opções para deixar seu dia mais gostoso.</p>
+          </div>
+        </div>
+        <p id="resultado-pesquisa" class="mensagem-pesquisa" role="status" aria-live="polite"></p>
+        <p id="status-carrinho" class="mensagem-pesquisa" role="status" aria-live="polite"></p>
+        <div class="menu">
+          <article class="cardbox" data-produto-id="esfiha-carne-1" data-produto-nome="Esfiha de carne" data-preco-centavos="2499">
+            <p>Esfiha de carne</p>
+            <h3 class="preco">R$ 24,99</h3>
+            <figure><img src="./img/menu/carne.png" alt="Esfiha de carne" loading="lazy" /></figure>
+            <button class="botao-adicionar" type="button" data-adicionar-carrinho>Adicionar ao carrinho</button>
+          </article>
+          <article class="cardbox" data-produto-id="esfiha-mista-carne-queijo" data-produto-nome="Esfiha mista de carne e queijo" data-preco-centavos="2499">
+            <p>Esfiha mista de carne e queijo</p>
+            <h3 class="preco">R$ 24,99</h3>
+            <figure><img src="./img/menu/mista2.png" alt="Esfiha mista de carne e queijo" loading="lazy" /></figure>
+            <button class="botao-adicionar" type="button" data-adicionar-carrinho>Adicionar ao carrinho</button>
+          </article>
+          <article class="cardbox" data-produto-id="esfiha-frango-catupiry" data-produto-nome="Esfiha de frango com catupiry" data-preco-centavos="2499">
+            <p>Esfiha de frango com catupiry</p>
+            <h3 class="preco">R$ 24,99</h3>
+            <figure><img src="./img/menu/frago.png" alt="Esfiha de frango com catupiry" loading="lazy" /></figure>
+            <button class="botao-adicionar" type="button" data-adicionar-carrinho>Adicionar ao carrinho</button>
+          </article>
+          <article class="cardbox" data-produto-id="esfiha-carne-2" data-produto-nome="Esfiha de carne" data-preco-centavos="2499">
+            <p>Esfiha de carne</p>
+            <h3 class="preco">R$ 24,99</h3>
+            <figure><img src="./img/menu/carne2.png" alt="Esfiha de carne" loading="lazy" /></figure>
+            <button class="botao-adicionar" type="button" data-adicionar-carrinho>Adicionar ao carrinho</button>
+          </article>
+          <article class="cardbox" data-produto-id="esfiha-mista" data-produto-nome="Esfiha mista" data-preco-centavos="2499">
+            <p>Esfiha mista</p>
+            <h3 class="preco">R$ 24,99</h3>
+            <figure><img src="./img/menu/mista.png" alt="Esfiha de queijo" loading="lazy" /></figure>
+            <button class="botao-adicionar" type="button" data-adicionar-carrinho>Adicionar ao carrinho</button>
+          </article>
+        </div>
       </section>
     </main>
 
     <footer class="rodape">
-      <article class="rodape-camp">
-        <div class="camp-text">
-          <h2>Alô!</h2>
-        </div>
-        <div class="camp-num">
-          <h2>(47) 9999 9999</h2>
-        </div>
-      </article>
-
-      <p></p>
-
-      <article class="rodape-camp">
-        <div class="camp-text">
-          <h2>Quer pedir por telefone?</h2>
-        </div>
-        <div class="camp-num">
-          <h2>9746 811 888</h2>
-        </div>
-      </article>
+      <div class="rodape-conteudo">
+        <div><h2>Alô!</h2><p><a href="tel:+5547991904572">(47) 99190-4572</a></p></div>
+        <div><h2>Quer pedir por telefone?</h2><p><a href="tel:+55479746811888">9746-811-888</a></p></div>
+      </div>
+      <p class="rodape-creditos">Habbi's — portal demonstrativo de lanchonete.</p>
     </footer>
+    <script src="./js/script.js" defer></script>
+    <script src="./js/filtro.js" defer></script>
+    <script src="./js/carrinho.js" defer></script>
   </body>
 </html>

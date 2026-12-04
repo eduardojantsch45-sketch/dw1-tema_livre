@@ -1,112 +1,59 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-    <title>login-cadastro</title>
-    <link
-      rel="stylesheet"
-      href="./css/global.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./css/account.css"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Entre em contato com a equipe da Habbi's." />
+    <title>Contato | Habbi's</title>
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/account.css" />
   </head>
   <body>
     <header class="cab">
-      <!--MENU PRINCIPAL-->
-      <a href="./index.html"><h2>habbi's</h2></a>
-      <article>
-        <div class="navegacao">
-          <input
-            type="search"
-            name="search"
-            id="search"
-          />
-          <label for="search"
-            ><img
-              class="lup"
-              src="./img/icons/lupa.png"
-              alt="lupa_pesquisa"
-              width="5%"
-            />
-          </label>
-        </div>
-        <div>
-          <a href="#"
-            ><img
-              class="user"
-              src="./img/icons/user.png"
-              alt=""
-          /></a>
-        </div>
-        <div>
-          <a href="./carrinho.html"
-            ><img
-              class="buys"
-              src="./img/icons/compra.png"
-              alt=""
-          /></a>
-        </div>
-      </article>
+      <a class="marca" href="./index.html" aria-label="Habbi's — página inicial">habbi's</a>
+      <div class="cab-conteudo">
+        <nav class="cab-acoes" aria-label="Navegação principal">
+          <button class="botao-tema" type="button" id="alternar-tema" aria-pressed="false">Tema escuro</button>
+          <a class="icone-link" href="./account.html" aria-label="Fale conosco" aria-current="page"><img class="user" src="./img/icons/user.png" alt="" /></a>
+          <a class="icone-link" href="./carrinho.html" aria-label="Ver carrinho"><img class="buys" src="./img/icons/compra.png" alt="" /></a>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <section class="login">
-        <h2>acessar minha conta</h2>
-        <form method="post" action="#">
-
+      <section class="login" aria-labelledby="titulo-contato">
+        <h1 id="titulo-contato">Fale com a Habbi's</h1>
+        <p class="intro-formulario">Tem uma dúvida, sugestão ou comentário? Envie uma mensagem para a gente.</p>
+        <form id="form-contato" novalidate>
           <div class="campos">
-            <input
-              type="email"
-              name="email"
-              id="email"
-              placeholder="E-mail"
-              required
-            />
+            <label for="nome">Nome</label>
+            <input type="text" name="nome" id="nome" autocomplete="name" required minlength="2" aria-describedby="erro-nome" />
+            <small class="mensagem-erro" id="erro-nome"></small>
           </div>
-
           <div class="campos">
-            <input
-              type="password"
-              name="senha"
-              id="senha"
-              placeholder="Senha"
-              required
-              minlength="8"
-            />
+            <label for="email">E-mail</label>
+            <input type="email" name="email" id="email" autocomplete="email" required aria-describedby="erro-email" />
+            <small class="mensagem-erro" id="erro-email"></small>
           </div>
-
-          <button type="submit">Continuar</button>
-
+          <div class="campos">
+            <label for="mensagem">Mensagem</label>
+            <textarea name="mensagem" id="mensagem" required minlength="5" rows="5" aria-describedby="erro-mensagem"></textarea>
+            <small class="mensagem-erro" id="erro-mensagem"></small>
+          </div>
+          <button type="submit">Enviar mensagem</button>
+          <p id="confirmacao-formulario" class="confirmacao-formulario" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
 
     <footer class="rodape">
-      <article class="rodape-camp">
-        <div class="camp-text">
-          <h2>Alô!</h2>
-        </div>
-        <div class="camp-num">
-          <h2>(47) 9999 9999</h2>
-        </div>
-      </article>
-
-      <p></p>
-
-      <article class="rodape-camp">
-        <div class="camp-text">
-          <h2>Quer pedir por telefone?</h2>
-        </div>
-        <div class="camp-num">
-          <h2>9746 811 888</h2>
-        </div>
-      </article>
+      <div class="rodape-conteudo">
+        <div><h2>Alô!</h2><p><a href="tel:+5547991904572">(47) 99190-4572</a></p></div>
+        <div><h2>Quer pedir por telefone?</h2><p><a href="tel:+55479746811888">9746-811-888</a></p></div>
+      </div>
+      <p class="rodape-creditos">Habbi's — portal demonstrativo de lanchonete.</p>
     </footer>
+    <script src="./js/script.js" defer></script>
+    <script src="./js/validacao.js" defer></script>
   </body>
 </html>
